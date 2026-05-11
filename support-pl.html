@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wsparcie – Monivo</title>
+  <meta name="description" content="Wsparcie Monivo — najczęstsze pytania i kontakt." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0f1117;
+      --surface: #1a1d27;
+      --card:    #22263a;
+      --green:   #4ade80;
+      --gray:    #8b93a7;
+      --white:   #f0f2f8;
+      --border:  #2e3248;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 10;
+    }
+    .nav-logo { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
+    .nav-logo span { color: var(--green); }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; }
+    .nav-links a { color: var(--gray); }
+    .nav-links a:hover { color: var(--white); text-decoration: none; }
+
+    /* ── Hero ── */
+    .hero {
+      max-width: 720px;
+      margin: 80px auto 64px;
+      padding: 0 24px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(74, 222, 128, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--green); }
+    .hero p {
+      font-size: 18px;
+      color: var(--gray);
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ── Section ── */
+    section {
+      max-width: 800px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 12px;
+    }
+    section h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 32px;
+    }
+
+    /* ── FAQ ── */
+    .faq { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 18px 24px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--white);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+      gap: 16px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: '+';
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--green);
+      flex-shrink: 0;
+    }
+    .faq-item[open] summary::after { content: '−'; }
+    .faq-item[open] { border-color: rgba(74, 222, 128, 0.25); }
+    .faq-item .answer {
+      padding: 0 24px 20px;
+      color: var(--gray);
+      font-size: 15px;
+      line-height: 1.7;
+      border-top: 1px solid var(--border);
+    }
+    .faq-item .answer p { margin-top: 16px; }
+
+    /* ── Contact ── */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+    }
+    .contact-box p { color: var(--gray); margin-bottom: 24px; font-size: 16px; }
+    .contact-email {
+      display: inline-block;
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 12px;
+      padding: 12px 28px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--green);
+    }
+    .contact-email:hover { background: rgba(74, 222, 128, 0.18); text-decoration: none; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--gray);
+    }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: var(--gray); }
+    .footer-links a:hover { color: var(--white); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      nav { padding: 16px 20px; }
+      .nav-links { gap: 16px; }
+      footer { flex-direction: column; text-align: center; }
+      .contact-box { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo"><a href="./index" style="color: inherit;">Anna<span>.</span>Piekarz</a></div>
+    <div class="nav-links">
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Kontakt</a>
+      <a href="./support">English</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-badge">Wsparcie Monivo</div>
+    <h1>Jak możemy <span>Ci pomóc?</span></h1>
+    <p>Znajdź odpowiedź na najczęstsze pytania lub napisz do nas bezpośrednio — jesteśmy do dyspozycji.</p>
+  </div>
+
+  <section id="faq">
+    <div class="section-label">FAQ</div>
+    <h2>Najczęstsze pytania</h2>
+    <div class="faq">
+
+      <details class="faq-item">
+        <summary>Czy moje dane finansowe są bezpieczne?</summary>
+        <div class="answer">
+          <p>Tak. Wszystkie dane wprowadzane w Monivo — wydatki, cele, budżety, przypomnienia —
+          są przechowywane wyłącznie na Twoim urządzeniu. Nic nie jest przesyłane na żaden serwer.
+          Jedynie status subskrypcji jest udostępniany RevenueCat w celu weryfikacji zakupu.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Jak wykonać kopię zapasową danych?</summary>
+        <div class="answer">
+          <p>Monivo przechowuje dane lokalnie na Twoim urządzeniu. Dane są uwzględniane w
+          standardowej kopii zapasowej urządzenia — iCloud Backup na iOS, Google One / kopia
+          zapasowa na Androidzie. Upewnij się, że kopie zapasowe są włączone w ustawieniach
+          urządzenia, aby uniknąć utraty danych.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Jak anulować subskrypcję Monivo Premium?</summary>
+        <div class="answer">
+          <p>Subskrypcję możesz anulować w dowolnym momencie przez ustawienia konta w sklepie
+          z aplikacjami. Monivo nie ma kontroli nad płatnościami.</p>
+          <p><strong style="color: var(--white);">iOS:</strong> Ustawienia → [Twoje imię] → Subskrypcje → Monivo → Anuluj.</p>
+          <p><strong style="color: var(--white);">Android:</strong> Google Play → Profil → Płatności i subskrypcje → Subskrypcje → Monivo → Anuluj.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Kupiłam/-em Premium, ale funkcje nie zostały odblokowane.</summary>
+        <div class="answer">
+          <p>Spróbuj przywrócić zakupy w aplikacji: przejdź do
+          <strong style="color: var(--white);">Ustawienia → Przywróć zakupy</strong>.
+          Upewnij się, że jesteś zalogowany(-a) na to samo konto App Store / Google Play,
+          które zostało użyte do zakupu. Jeśli problem nie ustępuje, napisz do nas.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Czy mogę przenieść dane na nowe urządzenie?</summary>
+        <div class="answer">
+          <p>Tak. Przywróć nowe urządzenie z kopii zapasowej (iCloud lub Google) — dane Monivo
+          zostaną przeniesione automatycznie. Ręczny eksport / import nie jest obecnie
+          obsługiwany.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Jak usunąć wszystkie dane?</summary>
+        <div class="answer">
+          <p>Przejdź do <strong style="color: var(--white);">Ustawienia → Resetuj wszystkie dane</strong>
+          w aplikacji. Spowoduje to trwałe usunięcie wszystkich wydatków, celów, przypomnień
+          i ustawień zapisanych na Twoim urządzeniu. Odinstalowanie aplikacji również usuwa
+          wszystkie dane lokalne.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Powiadomienia nie przychodzą.</summary>
+        <div class="answer">
+          <p>Upewnij się, że Monivo ma uprawnienia do wysyłania powiadomień.</p>
+          <p><strong style="color: var(--white);">iOS:</strong> Ustawienia → Monivo → Powiadomienia → Zezwalaj na powiadomienia.</p>
+          <p><strong style="color: var(--white);">Android:</strong> Ustawienia → Aplikacje → Monivo → Powiadomienia → Zezwól.</p>
+          <p>Sprawdź też, czy tryb Nie przeszkadzać / Skupienie nie blokuje powiadomień z aplikacji.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Znalazłam/-em błąd lub aplikacja się zawiesza.</summary>
+        <div class="answer">
+          <p>Przepraszamy za niedogodności! Napisz do nas na adres
+          <a href="mailto:monivo.contact@gmail.com">monivo.contact@gmail.com</a> z krótkim
+          opisem problemu, modelem urządzenia i wersją aplikacji (widoczną w Ustawieniach).
+          Zajmiemy się tym jak najszybciej.</p>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-label">Kontakt</div>
+    <h2>Potrzebujesz dalszej pomocy?</h2>
+    <div class="contact-box">
+      <p>Napisz do nas — odpiszemy tak szybko, jak to możliwe.</p>
+      <a class="contact-email" href="mailto:monivo.contact@gmail.com">monivo.contact@gmail.com</a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Anna Piekarz. Wszelkie prawa zastrzeżone.</span>
+    <div class="footer-links">
+      <a href="./privacy-policy-pl">Polityka Prywatności</a>
+      <a href="./terms-of-use-pl">Warunki Użytkowania</a>
+    </div>
+  </footer>
+
+</body>
+</html>
